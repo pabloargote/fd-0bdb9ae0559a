@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pablo & Dani · Familia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f5f0eb;
+      color: #2d2a26;
+      min-height: 100vh;
+      padding: 2rem 1rem 4rem;
+    }
+    header { text-align: center; margin-bottom: 1.5rem; }
+    header h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.5px; }
+    header p { color: #7a7065; margin-top: 0.4rem; font-size: 0.88rem; }
+    .last-updated { font-size: 0.75rem; color: #b8aea4; margin-top: 0.3rem; }
+
+    .countdown-bar {
+      display: flex; gap: 0.7rem; justify-content: center;
+      flex-wrap: wrap; margin: 0 auto 2rem; max-width: 1100px;
+    }
+    .pill {
+      background: white; border-radius: 999px; padding: 0.5rem 1.1rem;
+      font-size: 0.82rem; font-weight: 600; color: #4a4540;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .pill .num { font-weight: 800; color: #2d2a26; }
+    .pill .lbl { color: #7a7065; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink:0; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 1.25rem; max-width: 1100px; margin: 0 auto;
+    }
+    .card {
+      background: white; border-radius: 16px; padding: 1.3rem 1.4rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex; flex-direction: column; gap: 0.7rem;
+      border-top: 4px solid var(--cc);
+    }
+    .card-header { display: flex; align-items: center; gap: 0.55rem; }
+    .card-icon { font-size: 1.3rem; }
+    .card-title { font-size: 1.02rem; font-weight: 700; flex: 1; color: #2d2a26; }
+    .card-sub { font-size: 0.74rem; color: #999; font-weight: 500; }
+
+    .badge {
+      font-size: 0.66rem; font-weight: 700; border-radius: 999px;
+      padding: 2px 8px; flex-shrink: 0; white-space: nowrap; align-self: center;
+      letter-spacing: 0.3px; text-transform: uppercase;
+    }
+    .b-ok       { background: #e6f4ea; color: #1e7d3a; }
+    .b-pending  { background: #fef3da; color: #9a6b14; }
+    .b-warn     { background: #fde8e8; color: #c0392b; }
+    .b-info     { background: #e8f1fc; color: #2563b8; }
+    .b-soft     { background: #f1ebe4; color: #6f6358; }
+
+    .section-lbl {
+      font-size: 0.68rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; color: #b8aea4; margin-top: 0.3rem;
+    }
+    hr.div { border: none; border-top: 1px solid #f0ece7; margin: 0.1rem 0; }
+
+    .task-list { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+    .task-item {
+      display: flex; align-items: flex-start; gap: 0.55rem;
+      cursor: pointer; padding: 0.32rem 0.4rem; border-radius: 8px;
+      transition: background 0.12s;
+    }
+    .task-item:hover { background: #faf7f4; }
+    .task-item input[type="checkbox"] {
+      accent-color: var(--cc); width: 15px; height: 15px;
+      margin-top: 2px; flex-shrink: 0; cursor: pointer;
+    }
+    .task-text { font-size: 0.85rem; color: #3d3830; line-height: 1.4; user-select: none; flex:1; }
+    .task-item.done .task-text { text-decoration: line-through; color: #c0b8af; }
+    .task-tag {
+      font-size: 0.65rem; font-weight: 700; border-radius: 999px;
+      padding: 1px 7px; flex-shrink: 0; white-space: nowrap; align-self: center;
+    }
+    .t-soon    { background: #fde8e8; color: #c0392b; }
+    .t-ongoing { background: #e8f4fd; color: #2980b9; }
+    .t-plan    { background: #eef7ee; color: #27ae60; }
+    .t-info    { background: #f1ebe4; color: #6f6358; }
+
+    .timeline { display: flex; flex-direction: column; gap: 0.5rem; }
+    .tl-row {
+      display: grid; grid-template-columns: 70px 1fr auto; gap: 0.6rem;
+      align-items: baseline; font-size: 0.85rem;
+    }
+    .tl-date { font-weight: 700; color: var(--cc); font-size: 0.78rem; letter-spacing: 0.3px; }
+    .tl-text { color: #3d3830; line-height: 1.35; }
+    .tl-meta { font-size: 0.7rem; color: #999; white-space: nowrap; }
+
+    .kv { display: grid; grid-template-columns: 110px 1fr; gap: 0.4rem 0.7rem; font-size: 0.83rem; }
+    .kv dt { color: #8e8276; font-weight: 600; }
+    .kv dd { color: #2d2a26; }
+
+    .contact-pill {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      background: #faf7f4; border: 1px solid #efe6dc; border-radius: 999px;
+      padding: 0.32rem 0.7rem; font-size: 0.76rem; color: #4a4138;
+      margin-right: 0.3rem; margin-bottom: 0.3rem;
+    }
+    .contact-pill .who { font-weight: 700; color: #2d2a26; }
+
+    .note {
+      background: #fffaf2; border: 1px dashed #e8d8be;
+      border-radius: 10px; padding: 0.55rem 0.7rem;
+      font-size: 0.78rem; color: #6e5b3a; line-height: 1.4;
+    }
+
+    @media (max-width: 600px) {
+      .tl-row { grid-template-columns: 60px 1fr; }
+      .tl-meta { grid-column: 2; font-size: 0.68rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pablo &amp; Dani · Dashboard Familia</h1>
+    <p>Chile · Colegio Ema · IVF · Viajes</p>
+    <div class="last-updated">Actualizado 27 Abr 2026</div>
+  </header>
+
+  <div class="countdown-bar">
+    <div class="pill"><span class="dot" style="background:#c0737a"></span><span class="num" id="cd-eastcoast">17</span><span class="lbl">días → East Coast (14 May)</span></div>
+    <div class="pill"><span class="dot" style="background:#5a8db0"></span><span class="num" id="cd-chile">70</span><span class="lbl">días → Vuelo a Chile (6 Jul)</span></div>
+    <div class="pill"><span class="dot" style="background:#d4a574"></span><span class="num">★</span><span class="lbl">San Gabriel · ACEPTADA</span></div>
+    <div class="pill"><span class="dot" style="background:#9a8e82"></span><span class="num">…</span><span class="lbl">Trewhela's · esperando</span></div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ── COLEGIO EMA ── -->
+    <section class="card" style="--cc:#d4a574">
+      <div class="card-header">
+        <span class="card-icon">🎒</span>
+        <div class="card-title">Colegio Ema <span class="card-sub">admisión 2027</span></div>
+        <span class="badge b-pending">2 abiertos</span>
+      </div>
+      <hr class="div"/>
+      <div class="section-lbl">Estado</div>
+      <dl class="kv">
+        <dt>San Gabriel</dt><dd><span class="badge b-ok">Aceptada</span></dd>
+        <dt>Trewhela's</dt><dd><span class="badge b-pending">Esperando respuesta</span></dd>
+      </dl>
+      <hr class="div"/>
+      <div class="section-lbl">Cuota de incorporación</div>
+      <dl class="kv">
+        <dt>San Gabriel</dt><dd>≈ <strong>30 UF</strong> · forma de pago <em>por confirmar</em></dd>
+        <dt>Trewhela's</dt><dd><em>por averiguar</em></dd>
+      </dl>
+      <div class="note">⚠️ Falta confirmar con ambos colegios: monto exacto, si es pago único o en cuotas, y plazo para pagar.</div>
+      <hr class="div"/>
+      <div class="section-lbl">Pendientes</div>
+      <ul class="task-list">
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Pedir <strong>antecedentes</strong> en San Gabriel (carta de aceptación, requisitos matrícula)</span><span class="task-tag t-soon">urgente</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Pedir <strong>antecedentes</strong> en Trewhela's (estado postulación, fechas)</span><span class="task-tag t-soon">urgente</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Confirmar cuota de incorporación SG y forma de pago (¿pago único / en cuotas?)</span><span class="task-tag t-ongoing">esta sem.</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Decisión final SG vs Trewhela's una vez ambos respondan</span><span class="task-tag t-plan">depende</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Pagar jardín Ema (mensual, día 26)</span><span class="task-tag t-info">recurr.</span></li>
+      </ul>
+      <hr class="div"/>
+      <div class="section-lbl">Contactos</div>
+      <div>
+        <span class="contact-pill"><span class="who">Mauricio Mascaró</span> · SG · +56 9 6628 8755</span>
+        <span class="contact-pill"><span class="who">Fernanda</span> · +56 9 9418 1188</span>
+      </div>
+    </section>
+
+    <!-- ── IDA A CHILE ── -->
+    <section class="card" style="--cc:#5a8db0">
+      <div class="card-header">
+        <span class="card-icon">🇨🇱</span>
+        <div class="card-title">Ida a Chile <span class="card-sub">mudanza / estadía</span></div>
+        <span class="badge b-info">en planeación</span>
+      </div>
+      <hr class="div"/>
+      <div class="section-lbl">Vuelos confirmados</div>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-date">14 Jun</span><span class="tl-text">Vuelta SCL → LAX (DL 6011)</span><span class="tl-meta">20:25</span></div>
+        <div class="tl-row"><span class="tl-date">6 Jul</span><span class="tl-text">Ida LAX → SCL (DL 6012)</span><span class="tl-meta">15:55</span></div>
+        <div class="tl-row"><span class="tl-date">5–9 Dic</span><span class="tl-text">Hyatt Place Santiago / Vitacura</span><span class="tl-meta">hotel</span></div>
+      </div>
+      <div class="note">❓ Falta el <strong>vuelo de ida previo al 14 Jun</strong> (no aparece en Gmail). Confirmar si ya está comprado o falta reservarlo.</div>
+      <hr class="div"/>
+      <div class="section-lbl">Pendientes ida a Chile</div>
+      <ul class="task-list">
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Confirmar / comprar vuelo <strong>LAX → SCL pre-junio</strong></span><span class="task-tag t-soon">urgente</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Hospedaje en Santiago para junio (¿casa familia / Airbnb / hotel?)</span><span class="task-tag t-ongoing">próx.</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Lista de cosas que llevar / dejar en USA</span><span class="task-tag t-plan">prep.</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Avisar a familias / coordinar visitas</span><span class="task-tag t-plan">prep.</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Pasaporte / documentos Ema vigentes</span><span class="task-tag t-ongoing">verificar</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Seguro de viaje / médico para Chile</span><span class="task-tag t-plan">antes</span></li>
+      </ul>
+    </section>
+
+    <!-- ── IVF ── -->
+    <section class="card" style="--cc:#b07a9e">
+      <div class="card-header">
+        <span class="card-icon">🌱</span>
+        <div class="card-title">IVF <span class="card-sub">tratamiento</span></div>
+        <span class="badge b-info">en curso</span>
+      </div>
+      <hr class="div"/>
+      <div class="note">Sección a completar con Dani: clínica, ciclo actual, próxima cita, medicamentos. Lo dejo abierto para llenar juntos.</div>
+      <div class="section-lbl">Por definir / confirmar</div>
+      <ul class="task-list">
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Próxima cita / ecografía</span><span class="task-tag t-ongoing">cita</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Calendario de medicación (qué, cuándo, dosis)</span><span class="task-tag t-ongoing">diario</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Coordinar timing con viaje a Chile (Jun–Jul)</span><span class="task-tag t-soon">crítico</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Preguntar a clínica: ¿se puede continuar tratamiento en Chile?</span><span class="task-tag t-soon">pregunta</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Cobertura seguro USC / costos out-of-pocket</span><span class="task-tag t-plan">$$</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Acupuntura Dani — sesiones programadas</span><span class="task-tag t-info">apoyo</span></li>
+      </ul>
+    </section>
+
+    <!-- ── VIAJES ── -->
+    <section class="card" style="--cc:#c0737a">
+      <div class="card-header">
+        <span class="card-icon">✈️</span>
+        <div class="card-title">Viajes <span class="card-sub">próximos 8 meses</span></div>
+        <span class="badge b-info">5 viajes</span>
+      </div>
+      <hr class="div"/>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-date">14 May</span><span class="tl-text">LAX → DC (AA 591) · Cambria College Park</span><span class="tl-meta">12:32</span></div>
+        <div class="tl-row"><span class="tl-date">18 May</span><span class="tl-text">DC → NY · The Chelsean (Chelsea)</span><span class="tl-meta">hotel</span></div>
+        <div class="tl-row"><span class="tl-date">24 May</span><span class="tl-text">NY JFK → LAX (DL 353)</span><span class="tl-meta">13:29</span></div>
+        <div class="tl-row"><span class="tl-date">14 Jun</span><span class="tl-text">SCL → LAX (DL 6011) · vuelta de Chile</span><span class="tl-meta">20:25</span></div>
+        <div class="tl-row"><span class="tl-date">6 Jul</span><span class="tl-text">LAX → SCL (DL 6012) · ida a Chile</span><span class="tl-meta">15:55</span></div>
+        <div class="tl-row"><span class="tl-date">7 Ago</span><span class="tl-text">ASA (Dani)</span><span class="tl-meta">conf.</span></div>
+        <div class="tl-row"><span class="tl-date">5–9 Dic</span><span class="tl-text">Santiago · Hyatt Place Vitacura</span><span class="tl-meta">hotel</span></div>
+      </div>
+      <hr class="div"/>
+      <ul class="task-list">
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Reserva auto / Uber DC y NY</span><span class="task-tag t-plan">prep.</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Cuidado Ema durante East Coast (¿viaja con quién?)</span><span class="task-tag t-soon">decidir</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Inscripción / hotel ASA (Ago, Dani)</span><span class="task-tag t-plan">prep.</span></li>
+      </ul>
+    </section>
+
+    <!-- ── EMA SALUD / DOCTOR ── -->
+    <section class="card" style="--cc:#7aa97a">
+      <div class="card-header">
+        <span class="card-icon">👶</span>
+        <div class="card-title">Ema · salud &amp; rutina</div>
+        <span class="badge b-soft">tracking</span>
+      </div>
+      <hr class="div"/>
+      <div class="timeline">
+        <div class="tl-row"><span class="tl-date">17 Jul</span><span class="tl-text">4-year review · doctor Ema</span><span class="tl-meta">10:00</span></div>
+        <div class="tl-row"><span class="tl-date">26 mens.</span><span class="tl-text">Pagar jardín Ema (Bright Horizons USC)</span><span class="tl-meta">recurr.</span></div>
+      </div>
+      <hr class="div"/>
+      <ul class="task-list">
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Vacunas al día antes del viaje a Chile</span><span class="task-tag t-ongoing">verif.</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Pediatra Chile (referencia para emergencias)</span><span class="task-tag t-plan">útil</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Confirmar dental cleaning / oftalmólogo si toca</span><span class="task-tag t-info">opc.</span></li>
+      </ul>
+    </section>
+
+    <!-- ── LOGÍSTICA / FINANZAS ── -->
+    <section class="card" style="--cc:#7a6a8e">
+      <div class="card-header">
+        <span class="card-icon">🧾</span>
+        <div class="card-title">Logística &amp; plata</div>
+        <span class="badge b-soft">recurrente</span>
+      </div>
+      <hr class="div"/>
+      <ul class="task-list">
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Plan de gastos junio–julio (cuota colegio + viajes + IVF)</span><span class="task-tag t-soon">esta sem.</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Transferir UF a Chile (timing tipo de cambio)</span><span class="task-tag t-ongoing">pronto</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Renta apartment USC (¿qué hacemos con LA si nos vamos?)</span><span class="task-tag t-plan">decidir</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Auto: ¿venta o storage?</span><span class="task-tag t-plan">decidir</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Forwarding mail / cambios de dirección</span><span class="task-tag t-info">prep.</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Impuestos USA (extension Apr ya enviado?)</span><span class="task-tag t-info">verif.</span></li>
+      </ul>
+    </section>
+
+    <!-- ── DECISIONES PARA HABLAR ── -->
+    <section class="card" style="--cc:#2d2a26">
+      <div class="card-header">
+        <span class="card-icon">💬</span>
+        <div class="card-title">Para hablar Pablo &amp; Dani</div>
+        <span class="badge b-warn">priorizar</span>
+      </div>
+      <hr class="div"/>
+      <ul class="task-list">
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Colegio Ema: ¿San Gabriel o esperar a Trewhela's?</span><span class="task-tag t-soon">decidir</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Fecha real de mudanza / regreso a Chile</span><span class="task-tag t-soon">clave</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">IVF: continuar en LA o pausar para mudanza</span><span class="task-tag t-soon">clave</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Quién va al East Coast (Pablo solo o familia)</span><span class="task-tag t-ongoing">próx.</span></li>
+        <li class="task-item"><input type="checkbox"/><span class="task-text">Visita a familia en Chile (cumpleaños, fechas)</span><span class="task-tag t-plan">coord.</span></li>
+      </ul>
+    </section>
+
+  </div>
+
+  <script>
+    // Persist checkbox state
+    const KEY = 'familyDashboardChecks_v1';
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const tasks = document.querySelectorAll('.task-item');
+    tasks.forEach((el, i) => {
+      const cb = el.querySelector('input[type="checkbox"]');
+      const id = el.querySelector('.task-text').textContent.trim().slice(0, 80) + '|' + i;
+      if (saved[id]) { cb.checked = true; el.classList.add('done'); }
+      el.addEventListener('click', (e) => {
+        if (e.target.tagName !== 'INPUT') cb.checked = !cb.checked;
+        el.classList.toggle('done', cb.checked);
+        saved[id] = cb.checked;
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      });
+    });
+
+    // Live countdowns
+    const today = new Date('2026-04-27T00:00:00');
+    const eastcoast = new Date('2026-05-14T00:00:00');
+    const chile = new Date('2026-07-06T00:00:00');
+    const days = (d) => Math.max(0, Math.ceil((d - today) / 86400000));
+    document.getElementById('cd-eastcoast').textContent = days(eastcoast);
+    document.getElementById('cd-chile').textContent = days(chile);
+  </script>
+</body>
+</html>
